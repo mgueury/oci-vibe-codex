@@ -5,10 +5,6 @@ variable "tenancy_ocid" {
 variable "region" {
   description = "OCI Region"
 }
-variable "config_file_profile" {
-  default     = null
-  description = "OCI CLI configuration profile"
-}
 variable "compartment_ocid" {
   description = "Compartment OCID"
 }
@@ -155,7 +151,7 @@ locals {
     app_prefix = var.prefix
     # Start with a number and need ""
     "3s_no_stop" = var.prefix
-    path         = path.cwd
+    path          = path.cwd
   }
 
   # Landing Zone
