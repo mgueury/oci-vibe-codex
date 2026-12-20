@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OCI Starter Skill</title>
+  <style>
+    body { max-width: 860px; margin: 2rem auto; padding: 0 1rem; font: 16px/1.55 system-ui, sans-serif; color: #222; }
+    h1, h2, h3 { line-height: 1.2; margin-top: 2rem; }
+    pre { overflow-x: auto; padding: 1rem; background: #f4f4f4; border: 1px solid #ddd; }
+    code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+    :not(pre) > code { background: #f4f4f4; padding: .1em .25em; }
+    .notice { padding: 1rem; border-left: 4px solid #b7791f; background: #fffaf0; }
+    .guide-nav { margin: 0 0 2rem; padding: 1rem; border: 1px solid #ddd; background: #f8f8f8; }
+    .guide-nav strong { display: block; margin-bottom: .4rem; }
+    .guide-nav ul { margin: 0; padding-left: 1.25rem; }
+  </style>
+</head>
+<body>
+  <nav class="guide-nav" aria-label="User guide pages">
+    <strong>OCI Starter documentation</strong>
+    <ul>
+      <li><a href="index.html">User Guide</a></li>
+      <li><a href="known_issues.html">Known Issues</a></li>
+      <li><a href="oci-starter-skill.html" aria-current="page">OCI Starter Skill</a></li>
+      <li><a href="license.html">License</a></li>
+    </ul>
+  </nav>
+  <h1>OCI Starter Skill</h1>
+
+  <p>Use the OCI Starter skill to create and deploy applications on Oracle Cloud Infrastructure.</p>
+  <p><a href="#install">Easy installation</a> · <a href="#quickstart">Examples</a> · <a href="#manual-installation">Manual installation</a></p>
+
+  <h2 id="install">Easy installation</h2>
+
+  <h3>Codex: ask it to install the skill</h3>
+  <p>Send this prompt in Codex:</p>
+  <pre><code>Download and install the OCI Starter skill from
+https://www.ocistarter.com/skill/oci-starter-skill.zip
+for my user account.</code></pre>
+  <p>Approve download and installation permissions if requested. If the skill does not appear after installation, restart Codex.</p>
+
+  <h3>ChatGPT Desktop: upload through the UI</h3>
+  <ol>
+    <li><a href="https://www.ocistarter.com/skill/oci-starter-skill.zip" download="oci-starter-skill.zip">Download the skill ZIP.</a></li>
+    <li>Open <strong>Skills</strong>, select <strong>New Skill</strong>, then <strong>Upload from your computer</strong>.</li>
+    <li>Select the ZIP and complete any review shown.</li>
+    <li>Start a new chat and ask it to use OCI Starter.</li>
+  </ol>
+  <p>Uploading registers the skill in ChatGPT; asking it to download the ZIP alone does not install it. The UI upload route is described in the <a href="https://developers.openai.com/cookbook/examples/chatgpt/chatgpt_prompt_guide/chatgpt_prompt_guide">official OpenAI instructions</a>. Availability depends on your account and workspace settings.</p>
+
+  <h3>OpenCode: ask it to install the skill</h3>
+  <pre><code>Download the OCI Starter skill from
+https://www.ocistarter.com/skill/oci-starter-skill.zip
+and install it in my global OpenCode skills directory.</code></pre>
+  <p>For terminal commands, installation paths, Windows instructions, and troubleshooting, see <a href="#manual-installation">Manual installation and fallback</a> at the end of this page.</p>
+
+  <h2 id="quickstart">Examples: create, deploy, change, redeploy</h2>
+  <p>Install the skill, open an empty project directory, and choose an example below. Send each prompt separately in the same conversation. Confirm the configuration and deployment approvals when asked.</p>
+  <p>These examples use Python and an Autonomous Database. Configure your OCI credentials before deploying.</p>
+  <ul>
+    <li><a href="#quickstart-vm">Virtual machine (VM)</a></li>
+    <li><a href="#quickstart-oke">Oracle Kubernetes Engine (OKE)</a></li>
+    <li><a href="#quickstart-hosted">Hosted Applications</a></li>
+    <li><a href="#quickstart-container">Container Instances</a></li>
+    <li><a href="#quickstart-function">Functions</a></li>
+  </ul>
+
+  <h3 id="quickstart-vm">1. Virtual machine (VM)</h3>
+  <ol>
+    <li><strong>Create</strong>
+      <pre><code>Use OCI Starter to create a VM using Python and an Autonomous Database. Prefix is vm.</code></pre>
+    </li>
+    <li><strong>Deploy</strong>
+      <pre><code>Deploy.</code></pre>
+    </li>
+    <li><strong>Change</strong>
+      <pre><code>Change the page title to "OCI Starter Skill".</code></pre>
+    </li>
+    <li><strong>Redeploy</strong>
+      <pre><code>Redeploy.</code></pre>
+    </li>
+  </ol>
+
+  <h3 id="quickstart-oke">2. Oracle Kubernetes Engine (OKE)</h3>
+  <ol>
+    <li><strong>Create</strong>
+      <pre><code>Use OCI Starter to create an OKE stack using Python and an Autonomous Database. Prefix is oke.</code></pre>
+    </li>
+    <li><strong>Deploy</strong>
+      <pre><code>Deploy.</code></pre>
+    </li>
+    <li><strong>Change</strong>
+      <pre><code>Change the page title to "OCI Starter Skill".</code></pre>
+    </li>
+    <li><strong>Redeploy</strong>
+      <pre><code>Redeploy.</code></pre>
+    </li>
+  </ol>
+
+  <h3 id="quickstart-hosted">3. Hosted Applications</h3>
+  <ol>
+    <li><strong>Create</strong>
+      <pre><code>Use OCI Starter to create a Hosted Application using Python and an Autonomous Database. Prefix is ha.</code></pre>
+    </li>
+    <li><strong>Deploy</strong>
+      <pre><code>Deploy.</code></pre>
+    </li>
+    <li><strong>Change</strong>
+      <pre><code>Change the page title to "OCI Starter Skill".</code></pre>
+    </li>
+    <li><strong>Redeploy</strong>
+      <pre><code>Redeploy.</code></pre>
+    </li>
+  </ol>
+
+  <h3 id="quickstart-container">4. Container Instances</h3>
+  <ol>
+    <li><strong>Create</strong>
+      <pre><code>Use OCI Starter to create a Container Instance using Python and an Autonomous Database. Prefix is ci.</code></pre>
+    </li>
+    <li><strong>Deploy</strong>
+      <pre><code>Deploy.</code></pre>
+    </li>
+    <li><strong>Change</strong>
+      <pre><code>Change the page title to "OCI Starter Skill".</code></pre>
+    </li>
+    <li><strong>Redeploy</strong>
+      <pre><code>Redeploy.</code></pre>
+    </li>
+  </ol>
+
+  <h3 id="quickstart-function">5. Functions</h3>
+  <ol>
+    <li><strong>Create</strong>
+      <pre><code>Use OCI Starter to create a function using Python and an Autonomous Database. Prefix is fn.</code></pre>
+    </li>
+    <li><strong>Deploy</strong>
+      <pre><code>Deploy.</code></pre>
+    </li>
+    <li><strong>Change</strong>
+      <pre><code>Change the page title to "OCI Starter Skill".</code></pre>
+    </li>
+    <li><strong>Redeploy</strong>
+      <pre><code>Redeploy.</code></pre>
+    </li>
+  </ol>
+
+  <h3>Delete a sample stack</h3>
+  <p>When finished, send this prompt. Deletion removes the stack and its database data.</p>
+  <pre><code>Delete this stack.</code></pre>
+  <p>The skill will not delete the stack. But it will give instructions for follow in a terminal to remove all the resources of the stack using "starter.sh destroy" (ie terraform).</p>
+  
+  <h2 id="manual-installation">Manual installation and fallback</h2>
+  <p>Use these instructions if prompt-based installation is unavailable or you prefer to install the files yourself. Codex and OpenCode discover skill folders on disk; ChatGPT Desktop uses the UI upload described above and manages its skills separately.</p>
+  <aside class="notice"><strong>Windows notice:</strong> The Windows paths and PowerShell commands below are provided as a best-effort reference and have <strong>not been tested on Windows</strong>.</aside>
+
+  <h3>Codex: manual installation</h3>
+
+  <h4>macOS and Linux</h4>
+  <p>Download the skill archive, then extract it into your global Codex skills directory:</p>
+  <pre><code class="language-sh">mkdir -p "${CODEX_HOME:-$HOME/.codex}/skills"
+cd "${CODEX_HOME:-$HOME/.codex}/skills"
+curl -fL https://www.ocistarter.com/skill/oci-starter-skill.zip -o oci-starter-skill.zip
+unzip oci-starter-skill.zip</code></pre>
+  <p>Restart Codex desktop, then ask it to use <code>$oci-starter-skill</code>, for example:</p>
+  <pre><code>Use $oci-starter-skill to create a Python application for Kubernetes with OCI Starter.</code></pre>
+
+  <h4>Windows (untested)</h4>
+  <p>In PowerShell, download and extract the skill into <code>%USERPROFILE%\.codex\skills</code>:</p>
+  <pre><code class="language-powershell">New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.codex\skills"
+Set-Location "$env:USERPROFILE\.codex\skills"
+Invoke-WebRequest "https://www.ocistarter.com/skill/oci-starter-skill.zip" -OutFile "oci-starter-skill.zip"
+Expand-Archive -Force "oci-starter-skill.zip" .</code></pre>
+  <p>Restart Codex desktop and use the same prompt shown above.</p>
+
+  <h3>OpenCode: manual installation</h3>
+  <p>OpenCode discovers directory-based skills that contain <code>SKILL.md</code>. Keep the folder name <code>oci-starter-skill</code> so its skill ID remains <code>oci-starter-skill</code>.</p>
+
+  <h4>Global installation (macOS and Linux)</h4>
+  <p>Download and extract the skill to make it available in all OpenCode projects:</p>
+  <pre><code class="language-sh">mkdir -p "$HOME/.config/opencode/skills"
+cd "$HOME/.config/opencode/skills"
+curl -fL https://www.ocistarter.com/skill/oci-starter-skill.zip -o oci-starter-skill.zip
+unzip oci-starter-skill.zip</code></pre>
+
+  <h4>Project installation (macOS and Linux)</h4>
+  <p>Make the skill available only in one project. Replace <code>my-project</code> with your project directory:</p>
+  <pre><code class="language-sh">mkdir -p my-project/.opencode/skills
+cd my-project/.opencode/skills
+curl -fL https://www.ocistarter.com/skill/oci-starter-skill.zip -o oci-starter-skill.zip
+unzip oci-starter-skill.zip</code></pre>
+
+  <h4>Windows (untested)</h4>
+  <p>Use the corresponding OpenCode skill directory, typically <code>%USERPROFILE%\.config\opencode\skills</code> for a global installation, or <code>.opencode\skills</code> within a project. For example, in PowerShell:</p>
+  <pre><code class="language-powershell">New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.config\opencode\skills"
+Set-Location "$env:USERPROFILE\.config\opencode\skills"
+Invoke-WebRequest "https://www.ocistarter.com/skill/oci-starter-skill.zip" -OutFile "oci-starter-skill.zip"
+Expand-Archive -Force "oci-starter-skill.zip" .</code></pre>
+  <p>Restart OpenCode, then request the skill by name:</p>
+  <pre><code>Use the oci-starter-skill to create a Python application for Kubernetes with OCI Starter.</code></pre>
+
+  <h2>Verify and troubleshoot</h2>
+  <ul>
+    <li>Confirm the installed directory is named <code>oci-starter-skill</code> and directly contains <code>SKILL.md</code>.</li>
+    <li>Confirm the installed copy also contains <code>scripts/oci_starter_url.py</code> and <code>references/options.md</code>.</li>
+    <li>Restart the relevant desktop app after installing or updating the skill.</li>
+    <li>If the skill is not discovered, check for an accidentally nested path such as <code>oci-starter-skill/oci-starter-skill/SKILL.md</code>.</li>
+    <li>When updating an installation, download a fresh copy of <a href="/skill/oci-starter-skill.zip" download="oci-starter-skill.zip">oci-starter-skill.zip</a>, replace the existing skill folder, and restart the app.</li>
+  </ul>
+  <p>For product-specific availability and upload permissions, see the official <a href="https://learn.chatgpt.com/docs/build-skills">OpenAI skills guide</a> and the <a href="https://opencode.ai/v2/docs/skills">OpenCode skills documentation</a>.</p>
+</body>
+</html>
