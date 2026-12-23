@@ -32,6 +32,15 @@ run_starter_menu() (
 )
 
 case "$1" in
+    config)
+        if [ "$#" -ne 2 ] || [ "$2" != --json ]; then
+            echo "Usage: ./starter.sh config --json" >&2
+            exit 1
+        fi
+        . "$BIN_DIR/auto_env.sh" -no-auto -silent >/dev/null || exit $?
+        . "$BIN_DIR/config.sh" --json
+        exit $?
+        ;;
     cleanup)
         "$BIN_DIR/cleanup.sh"
         exit $?
@@ -107,6 +116,7 @@ if [ "$ARG1" == "help" ]; then
     echo "--- BUILD ------------------------------------------------------------------------------------"
     echo "./starter.sh build                    - Build and deploy all"
     echo "./starter.sh build app                - Build the application (APP)"
+    echo "./starter.sh config --json            - Report missing build inputs"
     echo "./starter.sh unlock                   - Remove a stale build lock"
     echo "--- DESTROY ----------------------------------------------------------------------------------"
     echo "./starter.sh destroy                  - Destroy all"
@@ -146,6 +156,15 @@ if [ "$ARG1" == "help" ]; then
 
 elif [ "$ARG1" == "build" ]; then
     acquire_build_lock "build"
+    if [ "$ARG2" = "--auto-approve" ]; then
+        # Make Terraform fail on missing inputs instead of prompting for them.
+        export TF_INPUT=0
+        config_report=$("$PROJECT_DIR/starter.sh" config --json) || exit $?
+        if ! jq -e '.ready' <<< "$config_report" >/dev/null; then
+            printf '%s\n' "$config_report"
+            exit 1
+        fi
+    fi
     git_commit_before_build || exit 1
     if [ "$ARG2" == "app" ] || [ ! -d "${PROJECT_DIR}/src/terraform" ]; then
         . ./starter.sh env -silent || exit $?
