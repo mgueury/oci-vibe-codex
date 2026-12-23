@@ -2,6 +2,14 @@
 # Configure Codex for the lab without changing the learner's normal Codex settings.
 set -euo pipefail
 
+if ! command -v codex >/dev/null 2>&1; then
+  if [[ ! -x "$HOME/.local/bin/codex" ]]; then
+    curl -fsSL https://chatgpt.com/codex/install.sh | sh
+  fi
+  export PATH="$HOME/.local/bin:$PATH"
+  codex --version
+fi
+
 IFS= read -r -p 'API base URL [https://api.openai.com/v1]: ' base_url
 base_url=${base_url:-https://api.openai.com/v1}
 base_url=${base_url%/}
