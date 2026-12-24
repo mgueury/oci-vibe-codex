@@ -52,7 +52,7 @@ printf '\n'
 
 if ! command -v codex >/dev/null 2>&1; then
   if [[ ! -x "$HOME/.local/bin/codex" ]]; then
-    curl -fsSL https://chatgpt.com/codex/install.sh | sh
+    curl -fsSL https://chatgpt.com/codex/install.sh | CODEX_NON_INTERACTIVE=1 sh
   fi
   export PATH="$HOME/.local/bin:$PATH"
   codex --version
