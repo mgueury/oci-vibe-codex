@@ -78,6 +78,13 @@ Do not run Terraform apply, Resource Manager apply, or any OCI provisioning comm
 
 When running any `./starter.sh ...` command, follow its execution until it reaches a terminal outcome: success or error. Do not stop monitoring merely because the command is quiet, appears stalled, or runs for a long time. Continue waiting and reporting meaningful output as it becomes available; only report completion after the process exits.
 
+While Terraform creates the Starter stack, track each resource by its Terraform address using the live build output or the current build log. Send progress updates when resources start or finish creating. If creation is still in progress after about a minute, send an update with the latest known status.
+
+- **Creating** lists the resources currently being created and how long each has been running when that information is available.
+- **Created** lists the resources Terraform confirmed as created and how long each took. Use Terraform's reported duration when available, or measure from the observed start and completion times. Say when a duration is unavailable.
+
+After the build exits, report the overall elapsed time and the full list of resources created with their durations. If the build failed, include any resources it created before the failure and identify the failed resource when the log names it.
+
 If `./starter.sh build --auto-approve` stops because required parameters are missing, use its configuration report or error to identify the missing inputs. Ask only unresolved nonsecret questions in chat and persist each resolved value before retrying.
 
 - Write nonsecret project settings to `terraform.tfvars`, using each input's declared Terraform type. For user-specific settings or inputs already managed by the profile, update the matching `TF_VAR_<name>` export in `$HOME/.oci_starter_profile`. Respect the user's chosen location for nonsecret settings and the profile preferences for `compartment_ocid` and `public_ip_filters` above. Check for profile overrides so the saved value takes effect.

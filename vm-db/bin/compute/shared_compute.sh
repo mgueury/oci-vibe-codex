@@ -282,13 +282,37 @@ install_sqlcl() {
 }  
 export -f install_sqlcl
 
+# -- install_python_uv -------------------------------------------------------------
+
+install_python_uv() {
+    (
+        workdir=$(mktemp -d) || exit 1
+        trap 'rm -rf "$workdir"' EXIT
+        cd "$workdir" || exit 1
+
+        arch=$(uname -m) || exit 1
+        archive="uv-$arch-unknown-linux-gnu.tar.gz"
+        release="https://github.com/astral-sh/uv/releases/download/0.14.0"
+
+        curl -fLO "$release/$archive" &&
+            curl -fLO "$release/$archive.sha256" &&
+            sha256sum -c "$archive.sha256" &&
+            tar -xzf "$archive" &&
+            install -Dm755 "${archive%.tar.gz}/uv" "$HOME/.local/bin/uv" &&
+            install -Dm755 "${archive%.tar.gz}/uvx" "$HOME/.local/bin/uvx"
+    ) || return 1
+    export PATH="$HOME/.local/bin:$PATH"
+    uv --version
+}
+export -f install_python_uv
+
 # -- install_python  --------------------------------------------------------
 install_python() {
     sudo dnf install -y python3.12 python3.12-pip python3-devel wget
     if sudo update-alternatives --query python >/dev/null 2>&1; then
         sudo update-alternatives --set python /usr/bin/python3.12
     fi
-    curl -LsSf https://astral.sh/uv/install.sh | sh
+    install_python_uv || return 1
     if [ ! -d myenv ]; then
         uv venv myenv
     fi
@@ -603,27 +627,34 @@ install_docker_tools() {
     # sudo dnf install -y docker
     # sudo touch /etc/containers/nodocker
     
-    # Install Docker CE and not podman since podman compose is very unstable
-    install_docker_ce
-    
-    # oci cli
-    sudo dnf install -y git python-oci-cli
-    oci setup repair-file-permissions --file $HOME/.oci/config
-    oci setup repair-file-permissions --file $HOME/.oci/oci_api_key.pem    
-    echo "export OCI_CLI_AUTH=instance_principal" >> ~/.bashrc  
+    # Kubectl is the last installed tool. If it is already installed. This means the rest is installed too.
+    if [ ! -f $HOME/bin/kubectl ]; then
+        # Install Docker CE and not podman since podman compose is very unstable
+        install_docker_ce
+        
+        # oci cli
+        sudo dnf install -y git python-oci-cli
+        if [ -f $HOME/.oci/config ]; then
+            oci setup repair-file-permissions --file $HOME/.oci/config
+        fi 
+        if [ -f $HOME/.oci/oci_api_key.pem ]; then
+            oci setup repair-file-permissions --file $HOME/.oci/oci_api_key.pem    
+        fi 
+        echo "export OCI_CLI_AUTH=instance_principal" >> ~/.bashrc  
 
-    # kubectl
-    mkdir -p $HOME/bin
-    cd $HOME/bin
-    if [ `arch` == "x86_64" ]; then
-        ARCH_PREFIX=amd64
-    else
-        ARCH_PREFIX=arm64
+        # kubectl
+        mkdir -p $HOME/bin
+        cd $HOME/bin
+        if [ `arch` == "x86_64" ]; then
+            ARCH_PREFIX=amd64
+        else
+            ARCH_PREFIX=arm64
+        fi
+        curl -LO https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/${ARCH_PREFIX}/kubectl
+        chmod +x kubectl
+        echo "source <(kubectl completion bash)" >> ~/.bashrc
+        cd -
     fi
-    curl -LO https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/${ARCH_PREFIX}/kubectl
-    chmod +x kubectl
-    echo "source <(kubectl completion bash)" >> ~/.bashrc
-    cd -
 }
 export -f install_docker_tools
 
@@ -1058,7 +1089,7 @@ export -f has_to_fill_variables
 # -- db_schema_get --------------------------------------------------
 db_schema_get() {
     export DB_SCHEMA="$DB_USER"
-    if [ $TF_VAR_deploy_type == "kubernetes" ]; then 
+    if [ "$TF_VAR_deploy_type" == "kubernetes" ]; then 
         if [ "$TF_VAR_db_type" == "autonomous" ]; then
             export DB_SCHEMA="${TF_VAR_prefix//-/_}"
         fi
@@ -1113,7 +1144,9 @@ export -f ocir_refresh_run
 ocir_refresh_install() (
     set -e
     local stage="$1" key="$2" runtime="/opt/oci-starter/ocir-refresh/$2"
-    command -v oci >/dev/null || sudo dnf install -y python3-oci-cli
+    install_docker_tools
+    command -v oci >/dev/null || curl -sL https://raw.githubusercontent.com/oracle/oci-cli/master/scripts/install/install.sh -o install.sh  ||
+bash install.sh --accept-all-defaults --no-tty
     command -v flock >/dev/null
     command -v crontab >/dev/null
     sudo install -d -m 755 "$runtime"
