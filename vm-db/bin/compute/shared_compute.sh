@@ -314,14 +314,14 @@ install_python() {
     fi
     install_python_uv || return 1
     if [ ! -d myenv ]; then
-        uv venv myenv
+        uv venv myenv || return 1
     fi
-    source myenv/bin/activate
+    source myenv/bin/activate || return 1
     if [ -f requirements.txt ]; then 
-      uv pip install -r requirements.txt
+      uv pip install "$@" -r requirements.txt || return 1
     fi 
     if [ -f src/requirements.txt ]; then 
-      uv pip install -r src/requirements.txt
+      uv pip install "$@" -r src/requirements.txt || return 1
     fi 
 }
 export -f install_python
