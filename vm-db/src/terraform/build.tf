@@ -7,13 +7,17 @@ locals {
 # SSH Keys + tf_env.sh
 resource "null_resource" "tf_env" {
   provisioner "local-exec" {
+    environment = {
+      STARTER_SSH_PRIVATE_KEY = sensitive(local.ssh_private_key)
+    }
+
     command = <<-EOT
     cd ${local.project_dir}
     mkdir -p target
     # Create the files needed by the shell scripts
     # Create SSH Key
     echo "${local.ssh_public_key}" > target/ssh_key_starter.pub
-    echo "${local.ssh_private_key}" > target/ssh_key_starter
+    echo "$STARTER_SSH_PRIVATE_KEY" > target/ssh_key_starter
     chmod 600 target/ssh_key_starter.pub
     chmod 600 target/ssh_key_starter
     

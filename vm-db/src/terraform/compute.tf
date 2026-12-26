@@ -45,13 +45,6 @@ resource "oci_core_instance" "starter_compute" {
     source_id   = data.oci_core_images.oraclelinux.images.0.id
   }
 
-  connection {
-    agent       = false
-    host        = oci_core_instance.starter_compute.public_ip
-    user        = "opc"
-    private_key = local.ssh_private_key
-  }
-
   lifecycle {
     ignore_changes = [
       source_details[0].source_id,
