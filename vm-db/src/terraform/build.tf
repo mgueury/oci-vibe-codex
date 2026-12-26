@@ -7,6 +7,7 @@ locals {
 # SSH Keys + tf_env.sh
 resource "null_resource" "tf_env" {
   provisioner "local-exec" {
+    # Avoid that the ssh_private_key is written in the terraform logs.
     environment = {
       STARTER_SSH_PRIVATE_KEY = sensitive(local.ssh_private_key)
     }
