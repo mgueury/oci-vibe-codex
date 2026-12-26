@@ -2,7 +2,7 @@
 # Values can be overwritten by "export TF_VAR_xxx=xxx" in $HOME/.oci_starter_profile
 
 # Prefix to all resources created by terraform
-prefix="starter"
+prefix="vmdb"
 
 # Min length 12 characters, 2 lowercase, 2 uppercase, 2 numbers, 2 special characters. Ex: LiveLab__12345
 db_password="__TO_FILL__"
