@@ -1,3 +1,4 @@
+terraform.tfvars
 target
 target.20*
 src/terraform/.terraform
