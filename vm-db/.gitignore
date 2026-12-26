@@ -1,4 +1,3 @@
-terraform.tfvars
 target
 target.20*
 src/terraform/.terraform
@@ -6,6 +5,8 @@ src/terraform/.terraform.lock.hcl
 ssh_key_starter
 ssh_key_starter.pub
 helper
+secrets.tfvars
+secrets.tfvars.*
 
 # General
 .DS_Store

@@ -129,16 +129,15 @@ if [ "$config_mode" != terminal ] || has_to_fill_variables; then
         title "Config - Database Password"
         if accept_request; then
             echo "Generating password for the database"
-            export TF_VAR_db_password=`python3 $BIN_DIR/gen_password.py`
+            TF_VAR_db_password=$(python3 "$BIN_DIR/gen_password.py") || return 1
         else
             echo
             echo "Rule: Minimum 12 characters, 2 in lowercase, 2 in uppercase, 2 numbers, 2 special characters. Ex: LiveLab__12345"  
             echo "To avoid issues: for special characters use only ['#', '_', '-']"
-            read -r -p "Enter your database password: " TF_VAR_db_password || return 1
-            echo TF_VAR_db_password=$TF_VAR_db_password
+            IFS= read -rs -p "Enter your database password: " TF_VAR_db_password || return 1
+            printf '\n'
             if [[ "${TF_VAR_db_password}" =~ ^.{12,}$ ]]; then
                 # Check for length
-                echo TF_VAR_db_password=$TF_VAR_db_password
                 if [[ "${TF_VAR_db_password}" =~ (.*[A-Z].*[A-Z]) ]]; then
                     # Check for uppercase letters
                     if [[ "${TF_VAR_db_password}" =~ (.*[a-z].*[a-z]) ]]; then
@@ -164,7 +163,7 @@ if [ "$config_mode" != terminal ] || has_to_fill_variables; then
                 error_exit "The password is too short."
             fi        
         fi 
-        store_terraform_tfvars db_password $TF_VAR_db_password
+        store_terraform_secret db_password "$TF_VAR_db_password" || return 1
     fi
 
     # AUTH_TOKEN
@@ -172,11 +171,11 @@ if [ "$config_mode" != terminal ] || has_to_fill_variables; then
         '{"choices":["generate","use_local"],"sensitive":true}'; then
         title "Config - Authentication Token"
         if accept_request; then
-            echo "Generating OCI Auth token"
-            . $BIN_DIR/gen_auth_token.sh
+            . "$BIN_DIR/gen_auth_token.sh" || return 1
         else 
-            read -r -p "Enter your OCI Auth token (TF_VAR_auth_token) " TF_VAR_auth_token || return 1
-            store_terraform_tfvars auth_token $TF_VAR_auth_token
+            IFS= read -rs -p "Enter your OCI auth token: " TF_VAR_auth_token || return 1
+            printf '\n'
+            store_terraform_secret auth_token "$TF_VAR_auth_token" || return 1
         fi      
     fi
 
@@ -268,8 +267,9 @@ if [ "$config_mode" != terminal ] || has_to_fill_variables; then
     if config_ask api_key "Enter the API key" \
         '{"sensitive":true}'; then
         title "Config - API Key"     
-        read -r -p "$config_prompt: " TF_VAR_api_key || return 1
-        store_terraform_tfvars api_key $TF_VAR_api_key
+        IFS= read -rs -p "$config_prompt: " TF_VAR_api_key || return 1
+        printf '\n'
+        store_terraform_secret api_key "$TF_VAR_api_key" || return 1
     fi  
 
     # COMPARTMENT_ID

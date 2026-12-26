@@ -292,7 +292,7 @@ elif [ "$ARG1" == "stop" ]; then
     $BIN_DIR/start_stop.sh start $ARG1 $ARG2
 elif [ "$ARG1" == "generate" ]; then
     if [ "$ARG2" == "auth_token" ]; then
-        $BIN_DIR/gen_auth_token.sh
+        "$BIN_DIR/gen_auth_token.sh" || exit $?
     else 
         echo "Unknown command: $ARG1 $ARG2"
     fi    

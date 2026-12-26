@@ -70,9 +70,10 @@ fi
 # -- process_terraform_tfvars ------------------------------------------------
 # Function to parse a .tfvars file and export TF_VAR_variables
 process_terraform_tfvars() {
-    # 2 modes
-    # - normal     terraform.tfvars -> export
-    # - create_sh  terraform.tfvars -> tf_vars.sh
+    local tfvars="$PROJECT_DIR/terraform.tfvars"
+    if [ "$1" = read_secrets ]; then
+        tfvars="$PROJECT_DIR/secrets.tfvars"
+    fi
     if [ "$1" == "create_sh" ]; then
         local common_vars="${TERRAFORM_COMMON_DIR:-}/target/tf_vars.sh"
         if [[ "$PROJECT_DIR" != */terraform_common ]] && [ -f "$common_vars" ]; then
@@ -97,8 +98,15 @@ process_terraform_tfvars() {
             value="${line#*=}"
             key=$(echo "$key" | sed -E 's/^[[:space:]]+//; s/[[:space:]]+$//')
             value=$(printf '%s' "$value" | sed -E 's/^[[:space:]]+//; s/[[:space:]]+$//')
-            # Remove quotes from the value if present (e.g., "value" or 'value')
-            value=$(echo "$value" | sed -E "s/^['\"](.*)['\"]$/\1/")
+            if [ "$1" = read_secrets ]; then
+                value=$(printf '%s' "$value" | jq -er 'strings | gsub("\\$\\$\\{"; "${") | gsub("%%\\{"; "%{")' 2>/dev/null) || {
+                    echo "Invalid string assignment in secrets.tfvars." >&2
+                    return 1
+                }
+            else
+                # Remove quotes from the value if present (e.g., "value" or 'value')
+                value=$(echo "$value" | sed -E "s/^['\"](.*)['\"]$/\1/")
+            fi
             # Check if key and value are not empty
             if [[ "$key" != "" && "$value" != "" ]]; then
                 key_name="TF_VAR_${key}"
@@ -126,7 +134,7 @@ process_terraform_tfvars() {
                 fi
             fi
         fi
-    done < "$PROJECT_DIR/terraform.tfvars"
+    done < "$tfvars"
     unset value
 }
 
@@ -158,6 +166,9 @@ export TF_VAR_prefix="${project_name//_/-}"
 auto_echo "2         terraform.tfvars                      Project"
 if [ -f "$PROJECT_DIR/terraform.tfvars" ]; then
     process_terraform_tfvars read || return 1
+fi
+if [ -f "$PROJECT_DIR/secrets.tfvars" ]; then
+    process_terraform_tfvars read_secrets || return 1
 fi
 # 3. $HOME/.oci_starter_profile
 if [ -f "$HOME/.oci_starter_profile" ]; then

@@ -575,7 +575,7 @@ get_ui_url() {
 # -- replace_or_insert_in_terraform_tfvars -----------------------------------
 # The second argument is a single-line Terraform value, including any quotes.
 replace_or_insert_in_terraform_tfvars() {
-  local key="$1" tfvars="$PROJECT_DIR/terraform.tfvars" tmp
+  local key="$1" tfvars="${3:-$PROJECT_DIR/terraform.tfvars}" tmp
   [[ "$key" =~ ^[a-zA-Z_][a-zA-Z0-9_-]*$ ]] || return 1
   tmp=$(mktemp "$tfvars.XXXXXX") || return 1
   if ! cp -p "$tfvars" "$tmp" ||
@@ -592,6 +592,22 @@ replace_or_insert_in_terraform_tfvars() {
     rm -f "$tmp"
     return 1
   fi
+}
+
+# -- store_terraform_secret --------------------------------------------------
+store_terraform_secret() {
+  local key="$1" value="$2" tfvars="$PROJECT_DIR/secrets.tfvars" quoted_value
+  if [[ -z "$value" || "$value" == __TO_FILL__ ]]; then
+    printf 'Enter a value for %s.\n' "$key" >&2
+    return 1
+  fi
+  # Escape Terraform template markers before quoting the string.
+  quoted_value=$(printf '%s' "$value" | jq -Rs 'gsub("\\$\\{"; "${") | gsub("%\\{"; "%%{")') || return 1
+  (umask 077; touch "$tfvars") || return 1
+  chmod 600 "$tfvars" || return 1
+  replace_or_insert_in_terraform_tfvars "$key" "$quoted_value" "$tfvars" || return 1
+  export "TF_VAR_$key=$value"
+  printf '%s saved to secrets.tfvars\n' "$key"
 }
 
 # -- detect_livelabs ---------------------------------------------------------
