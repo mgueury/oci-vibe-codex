@@ -56,6 +56,7 @@
   <pre><code>starter/
 ├── starter.sh          # OCI Starter command entry point
 ├── terraform.tfvars    # Your project configuration
+├── secrets.tfvars      # (Optional) Project configuration (not stored in git)
 ├── bin/                # Generated deployment tooling; do not edit
 └── src/
     ├── app/
@@ -73,8 +74,11 @@ public_ip_filters=["your.public.ip.address/32"]
 compartment_ocid="ocid1.compartment..."</code></pre>
   <p>Add every trusted CIDR to the same list when more than one network needs access:</p>
   <pre><code>public_ip_filters=["203.0.113.10/32", "198.51.100.20/32"]</code></pre>
-  <p>Alternatively, keep sensitive or user-specific settings in <code>$HOME/.oci_starter_profile</code> as <code>TF_VAR_*</code> environment exports. Do not commit credentials, passwords, or private keys to source control.</p>
-
+  <p>If you do not want to commit variables that contain sensitive or user-specific settings in terraform.tfvars in git, you can use 
+  <ul><li>or <code>$HOME/.oci_starter_profile</code> as <code>TF_VAR_*</code> environment exports</li>
+      <li>or <code>secrets.tfvars</code> that is not committed in git.</li></ul>
+  In both cases, keep the <code>__TO_FILL__</code> value in terraform.tfvars as placeholder.
+  </p>
   <h3>Review available commands</h3>
   <pre><code>cd starter
 ./starter.sh help</code></pre>

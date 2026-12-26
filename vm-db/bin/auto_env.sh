@@ -168,6 +168,7 @@ if [ -f "$PROJECT_DIR/terraform.tfvars" ]; then
     process_terraform_tfvars read || return 1
 fi
 if [ -f "$PROJECT_DIR/secrets.tfvars" ]; then
+    auto_echo "-         secrets.tfvars                        Secrets"
     process_terraform_tfvars read_secrets || return 1
 fi
 # 3. $HOME/.oci_starter_profile
