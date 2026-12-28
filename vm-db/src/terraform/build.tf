@@ -17,10 +17,10 @@ resource "null_resource" "tf_env" {
     mkdir -p target
     # Create the files needed by the shell scripts
     # Create SSH Key
+    install -m 600 /dev/null target/ssh_key_starter.pub
+    install -m 600 /dev/null target/ssh_key_starter
     echo "${local.ssh_public_key}" > target/ssh_key_starter.pub
     echo "$STARTER_SSH_PRIVATE_KEY" > target/ssh_key_starter
-    chmod 600 target/ssh_key_starter.pub
-    chmod 600 target/ssh_key_starter
     
     # Create target/tf_env.sh
     ENV_FILE=target/tf_env.sh
